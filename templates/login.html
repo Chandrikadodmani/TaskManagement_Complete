@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Sign In</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">✓</span> TaskFlow</a>
+      <div class="visual-content">
+        <span class="eyebrow">SMART TASK MANAGEMENT</span>
+        <h1>Turn busy days into <span>clear progress.</span></h1>
+        <p>Plan your work, stay focused, and keep every important task in one beautiful workspace.</p>
+        <div class="mini-stats">
+          <div><strong>24</strong><small>Tasks tracked</small></div>
+          <div><strong>92%</strong><small>Productivity</small></div>
+          <div><strong>16</strong><small>Completed</small></div>
+        </div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="auth-form-area">
+      <div class="auth-card">
+        <div class="mobile-brand"><span class="brand-mark">✓</span> TaskFlow</div>
+        <span class="eyebrow purple">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Continue managing your tasks and goals.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="form">
+          <label>Email address
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </label>
+          <label>Password
+            <input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+          </label>
+          <div class="form-row"><label class="check"><input type="checkbox"> Remember me</label><a href="#" class="link">Forgot password?</a></div>
+          <button class="primary-btn" type="submit">Sign In <span>→</span></button>
+        </form>
+        <p class="auth-bottom">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

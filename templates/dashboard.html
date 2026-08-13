@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><span class="brand-mark">✓</span> TaskFlow</div>
+      <nav>
+        <a class="nav-item active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-item" href="#tasks"><span>▣</span> All Tasks</a>
+        <a class="nav-item" href="#tasks" data-filter-link="Pending"><span>◷</span> Pending</a>
+        <a class="nav-item" href="#tasks" data-filter-link="Completed"><span>✓</span> Completed</a>
+        <a class="nav-item" href="#tasks" data-filter-link="High"><span>★</span> High Priority</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="side-tip"><span>💡</span><div><strong>Stay focused</strong><small>Finish your top priority first.</small></div></div>
+        <a class="nav-item logout" href="{{ url_for('logout') }}"><span>↪</span> Logout</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="mobile-title">TaskFlow</div>
+        <div class="top-actions"><button class="icon-btn" title="Notifications">♢</button><div class="avatar">{{ user_name[:1].upper() }}</div></div>
+      </header>
+
+      <section class="page-content" id="dashboard">
+        <div class="hero-row">
+          <div>
+            <span class="eyebrow purple">MY WORKSPACE</span>
+            <h1>Good day, {{ user_name.split(' ')[0] }} <span class="wave">👋</span></h1>
+            <p class="muted">Here's a clear view of what needs your attention.</p>
+          </div>
+          <button class="primary-btn add-btn" id="addTaskBtn">＋ Add New Task</button>
+        </div>
+
+        <div class="stats-grid" id="stats">
+          <div class="stat-card"><div class="stat-icon violet">▣</div><div><small>Total tasks</small><strong id="totalCount">0</strong></div></div>
+          <div class="stat-card"><div class="stat-icon amber">◷</div><div><small>Pending</small><strong id="pendingCount">0</strong></div></div>
+          <div class="stat-card"><div class="stat-icon green">✓</div><div><small>Completed</small><strong id="completedCount">0</strong></div></div>
+          <div class="stat-card"><div class="stat-icon red">★</div><div><small>High priority</small><strong id="highCount">0</strong></div></div>
+        </div>
+
+        <section class="task-section" id="tasks">
+          <div class="section-head">
+            <div><h2>My Tasks</h2><p class="muted">Keep moving forward, one task at a time.</p></div>
+            <div class="task-tools">
+              <div class="search"><span>⌕</span><input id="searchInput" placeholder="Search tasks..."></div>
+              <select id="filterSelect"><option value="All">All tasks</option><option value="Pending">Pending</option><option value="Completed">Completed</option><option value="High">High priority</option></select>
+            </div>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyState" class="empty-state hidden"><div>✓</div><h3>No tasks found</h3><p>Add a task or change your search/filter.</p></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="close-btn" data-close-modal>×</button>
+      <span class="eyebrow purple" id="modalEyebrow">NEW TASK</span>
+      <h2 id="modalTitle">Create a task</h2>
+      <p class="muted">Add the details and keep your plan organized.</p>
+      <form id="taskForm" class="form">
+        <label>Task title<input id="taskTitle" required maxlength="200" placeholder="e.g. Finish Java assignment"></label>
+        <label>Description<textarea id="taskDescription" rows="4" placeholder="What needs to be done?"></textarea></label>
+        <div class="two-col">
+          <label>Due date<input id="taskDueDate" type="date"></label>
+          <label>Priority<select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+        </div>
+        <label>Status<select id="taskStatus"><option selected>Pending</option><option>Completed</option></select></label>
+        <button class="primary-btn" type="submit" id="saveTaskBtn">Save Task <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    window.TASKS = {{ tasks|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

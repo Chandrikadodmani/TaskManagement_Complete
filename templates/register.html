@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Create Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <section class="auth-visual">
+      <a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">✓</span> TaskFlow</a>
+      <div class="visual-content">
+        <span class="eyebrow">YOUR PRODUCTIVITY SPACE</span>
+        <h1>Start organizing your <span>best work.</span></h1>
+        <p>Create your free workspace and bring your daily tasks, deadlines, and priorities together.</p>
+        <div class="quote">“Small steps every day lead to big results.”</div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="auth-form-area">
+      <div class="auth-card">
+        <div class="mobile-brand"><span class="brand-mark">✓</span> TaskFlow</div>
+        <span class="eyebrow purple">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p class="muted">It only takes a minute to get started.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="form" onsubmit="return validateRegister()">
+          <label>Full name
+            <input type="text" name="name" placeholder="Your name" required autocomplete="name">
+          </label>
+          <label>Email address
+            <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </label>
+          <label>Password
+            <input id="password" type="password" name="password" placeholder="At least 6 characters" required autocomplete="new-password">
+          </label>
+          <label>Confirm password
+            <input id="confirm_password" type="password" name="confirm_password" placeholder="Repeat your password" required autocomplete="new-password">
+          </label>
+          <button class="primary-btn" type="submit">Create Account <span>→</span></button>
+        </form>
+        <p class="auth-bottom">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+      </div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
